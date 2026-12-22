@@ -30,6 +30,10 @@ tokens:
     expires: 2027-10-05
   - name: Intl_Reg_Feeds 的 ANTHROPIC_API_KEY      # 換新後到該 repo 跑 workflow 的 diagnose 確認
     expires: 2027-10-05
+  - name: conflict-monitor 的 ANTHROPIC_API_KEY    # 到期後摘要降級為樣板；換新步驟見該 repo 的 CLAUDE.md
+    expires: 2027-10-14
+  - name: FSC_Corpus 的 NordVPN 訂閱（NORDVPN_USER / NORDVPN_PASS）  # 到期後金管會網站擋國外 IP，語料擷取失敗；續約後若服務憑證改變，更新這兩個 Secret
+    expires: 2027-06-04
 
 targets:
   - repo: conflict-monitor
