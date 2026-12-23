@@ -59,15 +59,15 @@ targets:
     slots:
       - {days: daily, at: "06:30", grace_min: 45}     # cron-job.org 實際 06:30
 
-  # 2026-12-22 暫停監控：金管會網站群封鎖國外 IP（VPN 台灣節點也被擋），
-  # FSC_Corpus 的 daily.yml 已手動停用。重新啟用 workflow 時，取消下面的註解。
-  # - repo: FSC_Corpus
-  #   workflow: daily.yml
-  #   slots:
-  #     - {days: weekdays, at: "18:07", grace_min: 120} # 涵蓋 19:37 備援
-  #   artifact:
-  #     path: "corpus/manifest/{date}.json"
-  #     date_slack_days: 1                             # 延遲到午夜後才跑時，manifest 會是隔天日期
+  # 2026-12-18 起金管會網站群封鎖國外 IP，六個 RSS 每天都會失敗；
+  # 執行的成敗改由行政院公報（ey_gazette_fsc）決定，manifest 照常產出。
+  - repo: FSC_Corpus
+    workflow: daily.yml
+    slots:
+      - {days: weekdays, at: "18:07", grace_min: 120} # 涵蓋 19:37 備援
+    artifact:
+      path: "corpus/manifest/{date}.json"
+      date_slack_days: 1                             # 延遲到午夜後才跑時，manifest 會是隔天日期
 
   - repo: TW_Stock_Investment_Strategy
     workflow: scrape.yml
