@@ -21,7 +21,7 @@
 | 專案 | 標題 | 摘要 | 按鈕 |
 |---|---|---|---|
 | ops-hub | 🛡 ops-hub 心跳／ops-hub 異常 | `✅ N/N 正常｜本月約 412 分`（N 為 watch.yaml 的監控數）、各級異常數 | 最嚴重那筆異常的 Actions run 頁；全部正常不附 |
-| US_Macro_Feeds | 🏛 Fed／BLS 總經 | 新項目／重點數、下次 FOMC、10Y 與 10Y−2Y | 當日 `reports/Y/m/date.md` |
+| US_Macro_Feeds | 🏛 Fed／BLS 總經 | 新項目／重點數、下次 FOMC、10Y 與 10Y−2Y、反應函數總分與翻轉條件 | 當日 `reports/Y/m/date.md` |
 | conflict-monitor | 🌐 全球衝突熱點 | 新增則數、熱度前兩區、摘要降級警示 | 當日 `reports/Y/date.md` |
 | Intl_Reg_Feeds | 🏦 國際監理動態 | 新增則數與各類型數、來源正常數、摘要降級／來源異常警示 | 當日 `reports/Y/m/date.md` |
 | FSC_Corpus | ⚖️ 金管會監理動態 | 則數（施政計畫對齊數）、發文量異常 | 當日 `briefs/Y/m/date.md` |
@@ -29,6 +29,12 @@
 
 US_Macro_Feeds 另在文字之後以 `sendPhoto` 發一張殖利率圖（同一主題）。圖表需要中文字型，
 失敗時略過圖表、文字照發；圖表發送失敗只記 log，不影響「已推播」的判定。
+
+US_Macro_Feeds 的反應函數另有獨立推播與圖表，規則同上（同一主題、`sendPhoto`、失敗不影響文字）：
+
+- 獨立推播：標題 `🏛 Fed／BLS 總經 · 反應函數`，在日報之後發，只在 FOMC 決議日的前一天（台北日期）與立場改變時。
+- 門檻尺圖：上述獨立推播，以及核心 PCE、核心 CPI 或就業數據有新月份時。
+- 歷次會前矩陣圖：只在 FOMC 決議日的前一天。
 
 Rubbish_Clearance 訊息很短，只套用第一行格式，維持純文字（不設 parse_mode）、不加引用區塊與按鈕。
 
